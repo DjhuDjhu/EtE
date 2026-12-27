@@ -102,7 +102,7 @@ const search=()=>{const v=nz($('pc').value.trim());if(v.length<2){$('pf').innerH
 const openN=async n=>{await ready;$('pc').value='';$('pf').innerHTML='';keep(n,show(named(n)),n)};$('pf').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)openN(b.dataset.n)});
 $('pc').addEventListener('input',async()=>{await ready;const v=$('pc').value;if(isItem(v))check(v);else if(/\n-{4,}/.test(v)){$('pc').value='';lost()}else{$('pc').value=v.replace(/\n/g,'');search()}});
 $('pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pf').querySelector('button')?.click()}});
-document.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(isItem(t)){e.preventDefault();location.hash==='#craft'?CFT.item(t):check(t)}else if(location.hash==='#craft'&&t.length>60&&CFT.market(t)){e.preventDefault()}else if(location.hash==='#prices'&&t.length>60){e.preventDefault();market(t).then(o=>{if(!o)/\n-{4,}/.test(t)?lost():say('I found no item and no market price in this text.')})}});
+document.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if($('nw').open)$('nw').close();if(isItem(t)){e.preventDefault();location.hash==='#craft'?CFT.item(t):check(t)}else if(location.hash==='#craft'&&t.length>60&&CFT.market(t)){e.preventDefault()}else if(location.hash==='#prices'&&t.length>60){e.preventDefault();market(t).then(o=>{if(!o)/\n-{4,}/.test(t)?lost():say('I found no item and no market price in this text.')})}});
 // keybind, only in the installed Windows app
 let dt=null,key='D',mod='Control';try{const k=localStorage.getItem('price-key');if(/^([A-Z0-9]|F\d\d?)$/.test(k||''))key=k;if(localStorage.getItem('price-mod')==='Alt')mod='Alt'}catch(e){}let onK=false,full=false,may=false,ins='',km='';
 // A small Windows helper waits for one press. If the game is in front it sends one Ctrl+C to it, then gives back the copied text only when it is an item or a market page.
@@ -119,7 +119,7 @@ const full1=async()=>{if(!mini)return;mini=false;document.body.classList.remove(
 const pickW=v=>{sm=v;sv('price-small',v?'1':'0');v?small():full1()};
 $('pmf').addEventListener('click',()=>pickW(false));$('pms').addEventListener('click',()=>pickW(true));$('pmh').addEventListener('click',()=>{location.hash='#home'});
 const mode=()=>{if(location.hash!=='#prices')full1();else if(sm)small()};addEventListener('hashchange',()=>setTimeout(mode,30));
-const press=async()=>{try{await press1()}finally{mode()}};
+const press=async()=>{if($('nw').open)$('nw').close();try{await press1()}finally{mode()}};
 const press1=async()=>{if(wait)return;full=(await dt.permissions.state('full-access').catch(()=>''))==='granted';if(full){say('Reading the item…');const z=await grab(),[x,f]=z===null?[null,'0']:z.split('|');if(f!=='1')await dt.window.show().catch(()=>{});if(x?.[0]==='T'&&x.length>300){const t=new TextDecoder().decode(Uint8Array.from(atob(x.slice(1)),c=>c.charCodeAt()));if(HP.isCode(t)){say('');return HP.smart(t)}if(location.hash==='#craft'&&(isItem(t)?(CFT.item(t),1):CFT.market(t))){say('');return}}if(location.hash!=='#prices')location.hash='#prices';
   if(x===null){say('I could not read the item. Try again, or press Ctrl+C in the game and Ctrl+V here.');return}
   if(x[0]==='T'&&x!=='T'){const t=new TextDecoder().decode(Uint8Array.from(atob(x.slice(1)),c=>c.charCodeAt()));if(isItem(t))return check(t);if(await market(t))return}
