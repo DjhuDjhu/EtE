@@ -67,7 +67,7 @@ function updates() {
 const mine = (e) => win && e.sender === win.webContents && e.senderFrame?.url.startsWith('eggzy://app/');
 const on = (n, f) => ipcMain.handle(n, (e, ...a) => { if (!mine(e)) throw new Error('refused'); return f(...a); });
 const num = (v, lo, hi) => Math.round(Math.min(hi, Math.max(lo, Number(v) || 0)));
-on('hello', () => { if (last) send('prices', last); if (ready) send('update', ready); });
+on('hello', () => { if (last) send('prices', last); if (ready) send('update', ready); return app.getVersion(); });
 on('prices', prices);
 on('keys-off', () => globalShortcut.unregisterAll());
 on('keys-on', (k) => { if (!/^(Control|Alt)\+Shift\+([A-Z0-9]|F\d\d?)$/.test(k)) return false; return globalShortcut.register(k, () => send('press')); });
