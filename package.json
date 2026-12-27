@@ -1,7 +1,7 @@
 {
   "name": "eggzy",
   "productName": "Eggzy the Exiled",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "description": "A helper for Path of Exile 2",
   "author": "Eggzy the Exiled",
