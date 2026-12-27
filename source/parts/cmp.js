@@ -1,0 +1,56 @@
+// ==== Compare two armies ====
+let pickd=['now','p0'];try{pickd=JSON.parse(localStorage.getItem('army-cmp'))||pickd}catch(e){}
+const srcs=()=>[...(live().length?[{k:'now',n:cur.n.trim()||'Army in the builder',a:live(),g:'You are building'}]:[]),...saved.map(z=>{const a=fit(z.a);return{k:'s'+z.id,n:z.n,a,cut:a!==z.a?cutTxt(z.a,a):'',g:'Saved armies'}}),...PRE.map((p,i)=>({k:'p'+i,n:p[0],a:p[1],g:PRES[i][4]?'From poe.ninja builds':'Ready combos'}))];
+// changes made here are a draft for that side; the army itself changes only when you press Save
+let dft=[{},{}],cback=[],cX=null;try{const o=JSON.parse(localStorage.getItem('army-dft'));if(Array.isArray(o)&&o.length===2)dft=o.map(m=>Object.fromEntries(Object.entries(m||{}).filter(([,v])=>v&&Array.isArray(v.a)).map(([k,v])=>[k,{b:v.b,a:norm0(v.a.filter(z=>look(z[0])))}])))}catch(e){}
+const eff=(i,z)=>{const t=dft[i][z.k];if(!t)return z;if(z.k[0]!=='p'&&t.b!==JSON.stringify(z.a)){delete dft[i][z.k];return z}return{...z,a:fit(t.a),d:1,cut:''}};
+const edit=(i,f)=>{cback.push(JSON.stringify([pickd,dft]));if(cback.length>100)cback.shift();const z=srcs().find(q=>q.k===pickd[i]),A=norm0(f(eff(i,z).a.map(q=>[...q])));if(JSON.stringify(A)===JSON.stringify(z.a))delete dft[i][z.k];else dft[i][z.k]={b:JSON.stringify(z.a),a:A};const y=$('ce').getBoundingClientRect().top;drawCmp();scrollBy(0,$('ce').getBoundingClientRect().top-y)};
+const cedit=(i,n,k)=>k===1&&!room1(cX[i].a,n)&&(cX[i].a.find(z=>z[0]===n)?.[1]||0)<cap(look(n))?0:edit(i,A=>{const x=look(n);let e=A.find(z=>z[0]===n);if(!e)A.push(e=[n,0]);if(k==='m'){const o=price(A.filter(z=>z!==e));e[1]=Math.max(0,Math.floor((room()-o)/each(x))+(n==='Skeletal Warrior'?2:0))}else e[1]=Math.max(0,e[1]+k);return A});
+function drawCmp(){
+ const S=srcs(),get=(i,no)=>S.find(z=>z.k===pickd[i])||S.find(z=>z.k!==no);
+ const X=[get(0,pickd[1]),null];X[1]=get(1,X[0].k);pickd=X.map(z=>z.k);[0,1].forEach(i=>{X[i]=eff(i,X[i])});cX=X;
+ [0,1].forEach(i=>{$('c'+i).innerHTML=[...new Set(S.map(z=>z.g))].map(g=>`<optgroup label="${g}">${S.filter(z=>z.g===g).map(z=>`<option value="${z.k}"${z.k===pickd[i]?' selected':''}>${esc(z.n)}</option>`).join('')}</optgroup>`).join('')});
+ $('cs').innerHTML=`Both are graded with your ${room()} free Spirit and ${num('ae')}% minion efficiency. <a href="#army">Change this in the Army builder</a>`;
+ const F=X.map(z=>z.a.filter(q=>q[1]>0)),R=F.map(rate),G=R.map(r=>letter(r.s)),same=JSON.stringify(F[0].slice().sort())===JSON.stringify(F[1].slice().sort()),d=R[0].s-R[1].s,w=d>0?0:1,C=['ca','cb'];
+ const N=X[0].n===X[1].n&&!same?[X[0].n+' (1)',X[1].n+' (2)']:X.map(z=>z.n);
+ const why=i=>PART.map((p,k)=>[p[0].toLowerCase(),R[i].parts[k]-R[1-i].parts[k]]).filter(z=>z[1]>=.05).sort((a,b)=>b[1]-a[1]).map(z=>z[0]),and=L=>L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0];
+ let v;if(same)v='<p><b>This is the same army twice.</b></p><p>Choose another one, or change one of them below.</p>';
+ else{const a=why(w),b=why(1-w),close=Math.abs(d)<=3;v=`<p><b>${d===0?'It is a draw.':close?`Very close: ${esc(N[w])} is ahead by ${Math.abs(d)}.`:`${esc(N[w])} wins by ${Math.abs(d)} points.`}</b></p>`;
+  const say1=(i,L)=>L.length?`${esc(N[i])} is better for ${and(L)}.`:'';const t=[say1(w,a),say1(1-w,b)].filter(Boolean).join(' ');if(t)v+=`<p>${t}</p>`;if(close)v+='<p>This is too close for an estimate, so test both in a map.</p>';
+  R.forEach((r,i)=>{if(r.over)v+=`<p class="warn">${esc(N[i])} costs ${r.used-r.R} Spirit too much, which lowers its score.</p>`})}
+ // one line: label, two values, which way is better (1 high, -1 low, 0 no winner), bars
+ const row=(l,a,b,f=x=>x,dir=1,bar=0,tip)=>{const m=dir&&a!==b?((a>b)===(dir>0)?0:1):-1,cell=(x,i)=>{const t=(m===i?'▲ ':'')+f(x),k=`${i?'r cb':'l ca'}${m===i?' bt':''}`,vh=m===i?'<span class="vh">better</span>':'';return bar?`<td class="${k}"><div class="br">${i?`<span>${t}${vh}</span>`:''}<i><u style="width:${Math.max(0,Math.min(100,x/bar*100))}%"></u></i>${i?'':`<span>${t}${vh}</span>`}</div></td>`:`<td class="${k}">${t}${vh}</td>`};return `<tr>${cell(a,0)}<th scope="row" class="m">${tip!=null?`<span tabindex="0" data-t="part" data-p="${tip}">${l}</span>`:l}</th>${cell(b,1)}</tr>`};
+ const pct=x=>Math.round(x).toLocaleString('en-US')+'%',yn=x=>x?'Yes':'No',[p,q]=R,head=`<thead><tr><th scope="col" class="l ca">${esc(N[0])}</th><th class="m"><span class="vh">Stat</span></th><th scope="col" class="r cb">${esc(N[1])}</th></tr></thead>`;
+ const names=[...new Set([...X[0].a,...X[1].a].map(z=>z[0]))],cn=(i,n)=>X[i].a.find(z=>z[0]===n)?.[1]||0,CB=R.map(combos);
+ const inp=(i,n)=>{const x=look(n),k=cn(i,n),o=cn(1-i,n),b=(d,t,l,off='')=>`<button data-ed="${i}" data-n="${esc(n)}" data-k="${d}" aria-label="${l} ${esc(n)}, army ${i+1}"${off}>${t}</button>`;return `<div class="es ${C[i]}">${cap(x)>1?b('m','Max','As many as fit of').replace('<button','<button class="mx"'):''}${b(-1,'−','One less',k?'':' disabled')}<output class="${k>o?'up':k?'':'no'}">${k}</output>${b(1,'+','One more',k>=cap(x)||!room1(X[i].a,n)?' disabled':'')}</div>`};
+ const edt=`<div class="eh"><span class="ca">${esc(N[0])}</span><span></span><span class="cb">${esc(N[1])}</span></div>${names.map(n=>`<div class="er">${inp(0,n)}<div class="en">${nmS(n,esc(n.replace(' - grenade',' (grenade)')))}<small>${each(look(n))} Spirit</small>${cn(0,n)+cn(1,n)?'':`<button class="erx" data-rx="${esc(n)}" aria-label="Remove the line ${esc(n)}">×</button>`}</div>${inp(1,n)}</div>`).join('')||'<p>Both armies are empty. Add something from the list.</p>'}`;
+ const mx=k=>Math.max(p[k],q[k],1);
+ $('cv').innerHTML=`<div class="vs">${[0,1].map(i=>`<article class="${C[i]}${!same&&d&&w===i?' win':''}"><span class="big g${G[i][0]}" role="img" aria-label="Grade: ${G[i][1]}">${G[i][0]}</span><h3>${esc(N[i])}${X[i].d?' <em class="chg">changed</em>':''}</h3><p><b>${R[i].s}</b>/100, ${G[i][1].toLowerCase()}</p><p class="sp2${R[i].over?' warn':''}">${R[i].used} of ${R[i].R} Spirit${R[i].over?`, ${R[i].used-R[i].R} too much`:''}${X[i].cut?`<br><span class="warn">Without ${esc(X[i].cut)}, to fit your Spirit</span>`:''}</p><div class="quick"><button class="go" data-cs="${i}"${X[i].d&&F[i].length?'':' disabled'}>${pickd[i]==='now'?'Use this version':pickd[i][0]==='s'?'Save changes':'Save as new army'}</button><button data-cr="${i}"${X[i].d?'':' disabled'}>Reset</button>${pickd[i]==='now'?'<a class="lb" href="#army">Go to the builder</a>':`<button data-co="${i}">Open in the builder</button>`}</div></article>`).join('')}</div>
+<div class="vd">${v}</div>`;
+ $('ce').innerHTML=edt;$('cu').disabled=!cback.length;
+ $('co').innerHTML=`<div><table class="tb"><caption>The five parts of the grade</caption>${head}<tbody>${PART.map((t,i)=>row(t[0],Math.round(p.parts[i]*100),Math.round(q.parts[i]*100),x=>x,1,100,i)).join('')}</tbody></table>
+</div><div><table class="tb"><caption>Numbers</caption>${head}<tbody>${row('DPS with gems',Math.round(armyDps(F[0])),Math.round(armyDps(F[1])),nf,1,Math.max(1,armyDps(F[0]),armyDps(F[1])))}${row('Total damage',Math.round(p.D),Math.round(q.D),pct,1,mx('D'))}${row('Total life',Math.round(p.life),Math.round(q.life),pct,1,mx('life'))}${row('Spirit used',p.used,q.used,x=>x,0)}${row('Minions',p.n,q.n,x=>x,0)}${row('In front',p.front,q.front,x=>x,0)}${row('From range',p.far,q.far,x=>x,0)}${row('Muster bonus',Math.round((p.mus-1)*100),Math.round((q.mus-1)*100),x=>'+'+x+'%')}${row('Shock',+p.shock,+q.shock,yn)}${row('Healing',+p.heal,+q.heal,yn)}</tbody></table>${[p,q].some(r=>r.M.some(z=>z.x.t==='Caster'||z.x.fl.includes('s')))?'<p class="x nt">Total damage counts spells in full, but the damage grade counts them less, because 1.0 cut spectre spells.</p>':''}
+</div><div class="pc">${[0,1].map(i=>`<div class="${C[i]}"><h3>${esc(N[i])}</h3><ul class="pr">${CB[i].y.map(t=>`<li class="y">${esc(t)}</li>`).join('')}${CB[i].n.map(t=>`<li class="x">${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+ try{localStorage.setItem('army-cmp',JSON.stringify(pickd));localStorage.setItem('army-dft',JSON.stringify(dft))}catch(_){}
+}
+[0,1].forEach(i=>$('c'+i).addEventListener('change',e=>{pickd[i]=e.target.value;drawCmp();$('c'+i).focus()}));
+$('cw').addEventListener('click',()=>{pickd.reverse();dft.reverse();drawCmp()});
+const cz=i=>cX[i].a.filter(q=>q[1]>0).map(q=>[...q]),cm=t=>{$('cm').textContent=t};
+$('cv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.co){const i=+d.co,z=cX[i];army=cz(i);cur=z.k[0]==='s'?{id:+z.k.slice(1),n:z.n}:{id:0,n:''};delete dft[i][z.k];pickd[i]='now';drawArmy();say(z.n+' is open.');location.hash='army'}
+ else if(d.cr){const i=+d.cr;edit(i,()=>srcs().find(q=>q.k===pickd[i]).a);cm('Army '+(i+1)+' is back to how it was.')}
+ else if(d.cs){const i=+d.cs,z=cX[i],A=cz(i);delete dft[i][z.k];cback=[];
+  if(z.k==='now'){army=A;drawArmy();cm('The army in the builder has these changes now.')}
+  else if(z.k[0]==='s'){const t=saved.find(q=>'s'+q.id===z.k);t.a=A;drawArmy();cm(t.n+' is saved.')}
+  else{const id=Date.now(),n=free1(z.n,0);saved.push({id,n,a:A});pickd[i]='s'+id;drawArmy();cm('Saved as '+n+'.')}
+  drawCmp();$('c'+i).focus({preventScroll:true})}});
+$('ce').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.rx){cback.push(JSON.stringify([pickd,dft]));[0,1].forEach(i=>{const t=dft[i][pickd[i]];if(t)t.a=t.a.filter(z=>z[0]!==d.rx)});return drawCmp()}
+ cm('');cedit(+d.ed,d.n,d.k==='m'?'m':+d.k);const q=k=>[...$('ce').querySelectorAll(`[data-ed="${d.ed}"][data-k="${k}"]`)].find(z=>z.dataset.n===d.n&&!z.disabled);(q(d.k)||q(1)||q(-1))?.focus({preventScroll:true})});
+$('cu').addEventListener('click',()=>{const o=cback.pop();if(!o)return;const S=srcs();[pickd,dft]=JSON.parse(o);if(!S.some(z=>z.k===pickd[0])||!S.some(z=>z.k===pickd[1]))cback=[];cm('');drawCmp()});
+// list to add from: every minion and spectre, with a button for each army
+const drawCp=()=>{const v=$('cq').value.trim().toLowerCase();let n=0;$('cl').innerHTML=PICK.map(([h,L])=>{const M=L.filter(x=>!v||(x.n+' '+(x.loc||'')+' '+x.dm+' '+x.t+' '+(x.f||'')).toLowerCase().includes(v));if(v)M.sort((a,b)=>b.n.toLowerCase().includes(v)-a.n.toLowerCase().includes(v));n+=M.length;return M.length?`<div class="gh">${h} (${M.length})</div>${M.map(x=>{const g=x.mn?'':grade(x)[0];return `<div class="cr"><span class="g g${g}">${g}</span><span data-s="${esc(x.n)}"><b>${esc(x.n)}</b><small>${x.mn?x.t:(x.t||'Type not known')+', '+(x.loc||'no known place')}</small></span>${[0,1].map(i=>`<button class="${i?'cb':'ca'}" data-ad2="${i}" data-n="${esc(x.n)}" aria-label="Add ${esc(x.n)} to army ${i+1}">Army ${i+1}</button>`).join('')}</div>`}).join('')}`:''}).join('')||'<p style="padding:12px">Nothing found. Try another word.</p>';$('cl').scrollTop=0};
+$('cq').addEventListener('input',drawCp);
+$('cl').addEventListener('click',e=>{const b=e.target.closest('[data-ad2]');if(!b)return;const i=+b.dataset.ad2,n=b.dataset.n;if(cedit(i,n,1)===0)return cm('Army '+(i+1)+': '+noTxt(cX[i].a,n));cm(`${n}: ${cX[i].a.find(z=>z[0]===n)[1]} in army ${i+1}.`)});
+$('az').addEventListener('click',()=>{const c='s'+cur.id;pickd[0]='now';if(pickd[1]==='now'||pickd[1]===c){const o=saved.find(z=>z.id!==cur.id);pickd[1]=o?'s'+o.id:'p0'}location.hash='compare'});
+

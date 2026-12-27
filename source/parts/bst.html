@@ -1,0 +1,25 @@
+<div class="bar bb" id="blbar" hidden><div class="w">
+<label for="bq">Search<input id="bq" type="search" placeholder="Name, area or damage"></label>
+<label for="bso">Sort by<select id="bso"><option value="p">Potential</option><option value="u">Most used</option><option value="x">DPS with gems</option><option value="l">Most life</option><option value="y">DPS per 1% Spirit</option><option value="c">Lowest Spirit</option><option value="n">Name</option></select></label>
+<label for="bap">Found in<select id="bap"><option value="">Anywhere</option><option value="1">Act 1</option><option value="2">Act 2</option><option value="3">Act 3</option><option value="4">Act 4</option><option value="5">Act 5</option><option value="9">Maps and special areas</option><option value="0">No known place</option></select></label>
+<label for="bk">Kind<select id="bk"><option value="">All beasts</option><option value="r">Anyone can tame</option><option value="b">Boss beasts (Spirit Walker)</option></select></label>
+<label for="bty">Fights as<select id="bty"><option value="">Any</option><option>Melee</option><option>Ranged</option><option>Caster</option><option>Hybrid</option></select></label>
+<label for="bsh">Show<select id="bsh"><option value="">Everything</option><option value="y">Used by 20 players or more</option><option value="n">Used by fewer than 20</option><option value="h">Can have Haste Aura</option><option value="b">The ones I have</option></select></label>
+</div></div>
+<main class="w" id="blmain" hidden>
+<details class="how" id="bhow"><summary>How beasts work, and what to look for when you tame</summary><div class="hw">
+<div><h3>How to tame</h3><ol><li>Put the Tame Beast gem in (Dexterity, from character level 22). Any class can use it.</li><li>Find a <b>rare</b> beast (yellow name) and cast it on the beast from close.</li><li>Kill it while the wisps are on it. The gem becomes that beast.</li><li>It costs a share of your Spirit. If it dies, it comes back after 15 seconds.</li></ol></div>
+<div><h3>Best modifiers to look for</h3><p>A tamed beast keeps up to 4 of its modifiers, so the same beast can be much better or worse. These are the ones players want most:</p><ul><li><b>Haste Aura</b>: you and your minions are faster. Beasts that already move fast cannot have it.</li><li><b>Extra Physical Damage Aura</b></li><li><b>Energy Shield Aura</b></li><li><b>Periodic Invulnerability Aura</b></li></ul><p>More modifiers also cost more Spirit than this app shows.</p></div>
+<div><h3>How many you can have</h3><ul><li><b>1</b> for everyone.</li><li><b>2 different ones</b> with the Trusted Kinship keystone or the Yriel's Fostering armour.</li><li><b>Any number of different ones</b> with the Sylvan's Effigy sceptre.</li><li><b>1 boss beast</b> on top, only for a Spirit Walker with The Natural Order.</li></ul></div></div></details>
+<p id="bcnt" role="status"></p><div class="thd" id="thb"></div><div id="blist"></div><button id="bmore" hidden></button></main>
+<main class="w" id="team" hidden><div class="tri">
+<div class="pk"><h2>Add beasts</h2><label class="vh" for="tq">Search the beasts</label><input id="tq" type="search" placeholder="Name, area or damage" autocomplete="off"><p id="tn" role="status"></p><div id="tl" tabindex="-1"></div></div>
+<div class="mid"><div class="mh"><h2>Your team</h2></div>
+<div class="set"><label for="ts">Max Spirit<input id="ts" type="number" inputmode="numeric" min="0" max="3000"></label><label for="to">Used by other skills<input id="to" type="number" inputmode="numeric" min="0" max="3000"></label><label for="te">Companion efficiency %<input id="te" type="number" inputmode="numeric" min="-50" max="400"></label></div>
+<div class="set s2"><label for="tm">How many you can have<select id="tm"><option value="1">1 (everyone)</option><option value="2">2, with Trusted Kinship</option><option value="3">2, with Yriel's Fostering</option><option value="9">Any number, with Sylvan's Effigy</option></select></label><button class="hv" id="tw" aria-pressed="false">Spirit Walker: 1 boss beast too</button></div>
+<p id="tx" role="status"></p><ul id="tt"></ul>
+<div class="quick"><button class="go" id="tb">Best team for me</button><button class="ub" id="tu" disabled>Go back</button><button id="tv">Save this team</button><button id="tc">Clear</button></div></div>
+<div id="tr" class="rbox"></div></div>
+<section class="sec" id="tss" hidden><h2>Saved teams</h2><div class="pre" id="tsv"></div></section></main>
+<main class="w" id="bcmp" hidden><h2>Compare two beasts</h2><p class="sub">The better side of each line is marked with ▲.</p>
+<div class="ck"><label class="ca" for="b0">Beast 1<select id="b0"></select></label><button id="bw" aria-label="Swap the two beasts" title="Swap">⇄</button><label class="cb" for="b1">Beast 2<select id="b1"></select></label></div><div id="bco"></div></main>

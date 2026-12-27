@@ -1,0 +1,51 @@
+{
+  "name": "eggzy",
+  "productName": "Eggzy the Exiled",
+  "version": "0.9.0",
+  "private": true,
+  "description": "A helper for Path of Exile 2",
+  "author": "Eggzy the Exiled",
+  "main": "app/main.cjs",
+  "eggzyPrices": "",
+  "scripts": {
+    "start": "electron .",
+    "prices": "node scripts/prices.mjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@fontsource/grenze-gotisch": "^6.0.1",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.eggzy.exiled",
+    "files": [
+      "app/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "electronLanguages": [
+      "en-US",
+      "fr"
+    ],
+    "compression": "maximum",
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Eggzy-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": null
+  }
+}

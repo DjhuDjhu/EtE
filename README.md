@@ -1,2 +1,16 @@
-# EtE
-Tool project for PoE 2
+# Eggzy the Exiled
+A helper for Path of Exile 2, for Windows.
+
+- **Prices**: put the mouse on an item in the game, press your keybind, and see the price.
+- **Helper**: put your build in and compare it with players you choose.
+- **Lists**: spectres and beasts, with an army builder and a team builder.
+
+## Install
+1. Open [Releases](../../releases/latest) and download `Eggzy-Setup-….exe`.
+2. Windows can say "unknown program", because the program has no paid certificate. Press **More info**, then **Run anyway**.
+3. New versions install by themselves.
+
+## What the keybind does
+Only when you press it, and only when the window "Path of Exile 2" is in front, it sends one Ctrl+C to the game and reads the copied text. It never reads the game's memory or files. Your build and your choices stay on your PC.
+
+Data and licenses: see [NOTICE.md](NOTICE.md).

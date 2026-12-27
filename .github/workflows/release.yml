@@ -1,0 +1,35 @@
+name: New version
+# When the version number in package.json changes on main, build the Windows program and put it in Releases.
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if gh release view "v$v" >/dev/null 2>&1; then echo "Version $v is already out."; else echo "new=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v.outputs.new
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.v.outputs.new
+        run: npm ci
+      - if: steps.v.outputs.new
+        run: |
+          npm pkg set "eggzyPrices=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data/prices.json"
+          npx electron-builder --win --x64 --publish always -c.publish.provider=github -c.publish.owner="${GITHUB_REPOSITORY%%/*}" -c.publish.repo="${GITHUB_REPOSITORY##*/}" -c.publish.releaseType=release

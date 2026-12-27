@@ -1,0 +1,15 @@
+<main class="w" id="army" hidden><div id="gho" hidden aria-hidden="true"></div>
+<div class="tri">
+<div class="pk"><h2>Add spectres and minions</h2><label class="vh" for="an">Search the list</label><input id="an" type="search" aria-controls="al" placeholder="Name, area or damage" autocomplete="off">
+<p id="aq" role="status"></p><div id="al" role="listbox" tabindex="-1" aria-label="Spectres and minions"></div></div>
+<div class="mid" id="drop"><div class="mh"><h2 class="vh">Your army</h2><div class="nw"><label class="vh" for="nm">Army name</label><input id="nm" maxlength="40" placeholder="Name your army" autocomplete="off" spellcheck="false"><button id="nb" aria-label="Rename this army" title="Rename"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></svg></button></div><div id="mini"></div></div>
+<div class="set"><label for="as">Max Spirit<input id="as" type="number" inputmode="numeric" min="0" max="3000"></label><label for="ao">Used by other skills<input id="ao" type="number" inputmode="numeric" min="0" max="3000"></label><label for="ae">Minion efficiency %<input id="ae" type="number" inputmode="numeric" min="-50" max="400"></label></div>
+<details class="hp"><summary>What to put here?</summary><p>Other skills are your curses, auras and buffs. Do not count minions that you add here. Efficiency is the % from gear and passives that makes minions cheaper.</p></details>
+<p id="am" role="status"></p><ul id="mem"></ul>
+<div class="quick"><button class="go" id="ax">Improve it for me</button><button class="ub" id="ub" title="Undo the last change (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg>Go back</button><button class="ub" id="uf" title="Do it again (Ctrl+Y)" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg>Redo</button><button id="av">Save this army</button><button id="aw" hidden>Save as new</button><button id="az">Compare</button><button id="ac">Clear</button></div></div>
+<div id="res" aria-live="polite"></div></div>
+<section class="sec" id="svs" hidden><h2>Saved armies</h2><div class="pre" id="sv"></div></section>
+<p class="sub sec cn">These combos are filled to fit your Spirit. Put your cursor on a name to see its stats.</p>
+<section><h2>Combos to start from</h2><div class="pre sm" id="ps"></div></section>
+<section class="sec2"><h2>Combos from poe.ninja builds</h2><p class="sub">Mixes that ranked players really run (December 25, 2026). Press the number of players to see their builds. poe.ninja does not show how many of each they summon or which weapon the monster has, so the app chooses that.</p><div class="pre sm" id="pn"></div></section>
+</main>
