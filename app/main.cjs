@@ -19,7 +19,7 @@ function open() {
   const seen = Number.isFinite(b.x) && screen.getAllDisplays().some((d) => b.x < d.workArea.x + d.workArea.width - 80 && b.x + b.width > d.workArea.x + 80 && b.y >= d.workArea.y - 10 && b.y < d.workArea.y + d.workArea.height - 60);
   win = new BrowserWindow({
     width: b.width || 1280, height: b.height || 860, ...(seen ? { x: b.x, y: b.y } : {}), minWidth: 320, minHeight: 400,
-    title: 'Eggzy the Exiled', backgroundColor: '#060d0c', autoHideMenuBar: true, show: false, icon: path.join(__dirname, 'icon.png'),
+    title: 'Eggzy the Exiled', backgroundColor: '#0a0a0a', autoHideMenuBar: true, show: false, icon: path.join(__dirname, 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false, devTools: DEV },
   });
   win.removeMenu();

@@ -4,6 +4,7 @@ o=open('/home/claude/before7.html').read()
 def cut(a,b,inc=False,frm=0):
     i=o.index(a,frm);j=o.index(b,i+len(a));return o[i:j+(len(b) if inc else 0)]
 skull=cut('<svg id="skull"','</svg>',True).replace('viewBox="-5 8 355 385"','viewBox="-5 8 355 385"')
+skull,_n=re.subn(r'<image [^>]*>',lambda m:open('/home/claude/eggzy/skull_lines.txt').read(),skull);assert _n==1
 ALL=cut('const ALL=`','\nconst USE=')
 D=cut("const W='https://poe2spectrewiki.com/';",'const $=i=>') 
 D=D[:D.index('// name|Spirit|1 if')] if '// name|Spirit|1 if' in D else D
@@ -21,7 +22,7 @@ html='''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eggzy the Exiled</title>
-<meta name="theme-color" content="#060d0c">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="claude:search" content="Eggzy the Exiled, a helper for Path of Exile 2: price check, build check and one search for everything. Every monster you can bind as a spectre in Path of Exile 2 1.0, 795 entries with a potential grade, good and bad points, Spirit cost, damage, life, location and the share of ranked builds that use it. Search, sort and filter. Includes an army builder that mixes spectres and minions, grades the army and suggests improvements, and a tab that compares two armies. Best support gems for every spectre. Also a Beasts part with all 211 tameable beasts, a team builder and a comparison. Dark abyss look with a hand-drawn skull.">
 '''+''.join(fav)+'''<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&display=swap">
 <style>
@@ -260,7 +261,7 @@ def sub(a,b,n=1):
     html=html.replace(a,b)
 GEAR='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>'
 COIN='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.500"/><path d="M14.800 9.200c-.6-.9-1.600-1.300-2.800-1.300-1.600 0-2.800.8-2.800 2.100 0 2.900 5.800 1.300 5.800 4.200 0 1.300-1.300 2-3 2-1.300 0-2.500-.5-3.100-1.500M12 6v12"/></svg>'
-sub('Helper</a></nav>','Helper</a><a href="#prices" id="mop"><i class="ni nip"></i>Prices</a><button id="sb" aria-haspopup="dialog">'+GEAR+'<span>Settings</span></button></nav>')
+sub('Helper</a></nav>','Helper</a><a href="#prices" id="mop"><i class="ni nip"></i>Prices</a><a href="#craft" id="moc"><i class="ni nic"></i>Craft</a><button id="sb" aria-haspopup="dialog">'+GEAR+'<span>Settings</span></button></nav>')
 sub('<div id="tip" role="tooltip"','<dialog id="vd" aria-labelledby="vt"><div class="sh"><h2 id="vt">Compare</h2><div><button id="vc">Clear all</button><button id="vx">Close</button></div></div><p id="vi" role="status"></p><div class="va"><label for="vq">Add another one</label><input id="vq" type="search" placeholder="Name, area or damage" autocomplete="off"><p id="vl"></p><div id="vp"></div></div><div id="vb"></div></dialog><dialog id="sd" aria-labelledby="sdt"><div class="sh"><h2 id="sdt">Settings</h2><button id="sx">Close</button></div><h3>Theme</h3><p>Press one to use it. The app remembers your choice.</p><div id="th"></div><h3 style="margin-top:20px">Opening animation</h3><p>Eggzy appears when the app opens.</p><div class="sw"><button id="io1">On</button><button id="io0">Off</button><button id="iop">Play it now</button></div><h3 style="margin-top:20px">Prices</h3><p id="pua"></p><div class="sw"><button id="pub" disabled>Update now</button></div><p id="pus" role="status"></p><p id="ver" hidden></p></dialog><div id="inf" role="tooltip" hidden></div><div id="tip" role="tooltip"')
 i=html.index('<style>');j=html.index('</style>')
 css=html[i:j]
@@ -282,11 +283,11 @@ def small(c): # flat look: smaller text, tighter boxes
     c=re.sub(r'border-radius:(?:6|8|10|12)px',"border-radius:4px",c)
     return c
 dec=lambda p:';'.join('--%s:#%s'%x for x in {**p,'edge':mix(p['line'],p['edge'],.4)}.items())
-root=':root{color-scheme:dark;--t:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}'+''.join((':root,' if k=='abyss' else '')+'[data-theme=%s]{%s}\n'%(k,dec(p)) for k,p in P.items())
+root=':root{color-scheme:dark;--t:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}'+''.join((':root,' if k=='classic' else '')+'[data-theme=%s]{%s}\n'%(k,dec(p)) for k,p in P.items())
 from btheme import B as BP
-root+=''.join(('html:not([data-theme]) .bmode,' if k=='abyss' else '')+'html[data-theme=%s] .bmode{%s}\n'%(k,dec(p)) for k,p in BP.items())
+root+=''.join(('html:not([data-theme]) .bmode,' if k=='classic' else '')+'html[data-theme=%s] .bmode{%s}\n'%(k,dec(p)) for k,p in BP.items())
 q=rest.index('#op{position:fixed;inset:0');z=rest.index(open('/home/claude/parts/vs.css').read()[:60]);z2=rest.index('@media (prefers-reduced-motion:reduce){*{animation')
-rest=small(rest[:q])+rest[q:z]+small(rest[z:z2])+open('/home/claude/parts/simple.css').read()+open('/home/claude/parts/tree.css').read()+open('/home/claude/parts/price.css').read()+':root{'+''.join('--eg%d:url(data:image/webp;base64,%s);'%(n,__import__('base64').b64encode(open('/home/claude/eggzy/eg%d.webp'%n,'rb').read()).decode()) for n in(1,2,3))+''.join('--%s:url(data:image/webp;base64,%s);'%(k,__import__('base64').b64encode(open('/home/claude/eggzy/%s.webp'%f,'rb').read()).decode()) for k,f in(('nl','nav_l'),('nh','nav_h'),('np','nav_p'),('pks','pskull')))+'}'+open('/home/claude/parts/eggzy.css').read()+rest[z2:]
+rest=small(rest[:q])+rest[q:z]+small(rest[z:z2])+open('/home/claude/parts/simple.css').read()+open('/home/claude/parts/tree.css').read()+open('/home/claude/parts/price.css').read()+open('/home/claude/parts/craft.css').read()+':root{'+''.join('--eg%d:url(data:image/webp;base64,%s);'%(n,__import__('base64').b64encode(open('/home/claude/eggzy/eg%d.webp'%n,'rb').read()).decode()) for n in(1,2,3))+''.join('--%s:url(data:image/webp;base64,%s);'%(k,__import__('base64').b64encode(open('/home/claude/eggzy/%s.webp'%f,'rb').read()).decode()) for k,f in(('nl','nav_l'),('nh','nav_h'),('np','nav_p'),('nc','nav_c'),('pks','pskull')))+'}'+open('/home/claude/parts/eggzy.css').read()+rest[z2:]
 html=html[:i]+css[:r]+root+rest+html[j:]
 sub('<style>','<script>try{const k=localStorage.getItem("spectres-theme");if(%s.includes(k))document.documentElement.dataset.theme=k;if(localStorage.getItem("spectres-intro")==="off")document.documentElement.classList.add("nointro")}catch(e){}</script><style>'%json.dumps(list(P)))
 for a,k in (('2fae7c','halo'),('b4ffd4','e1'),('4fd994','e2'),('1c7f5c','e3')): sub('stop-color="#%s"'%a,'style="stop-color:var(--%s)"'%k)
@@ -302,11 +303,11 @@ def isub(x,y):
 ic=''
 html=html[:a]+html[b:]
 sub('}</script></body>',open('/home/claude/parts/set.js').read().replace('@@TH@@',json.dumps({k:v[:2] for k,v in T.items()}))+open('/home/claude/parts/eggzy.js').read()+open('/home/claude/parts/intro.js').read().replace('@@INTRO@@',__import__('base64').b64encode(open('/home/claude/intro.webp','rb').read()).decode())+'}</script></body>')
-sub('Dark abyss look with a hand-drawn skull.','Six dark colour themes in Settings, with hand-drawn pictures.')
+sub('Dark abyss look with a hand-drawn skull.','Seven dark colour themes in Settings, with hand-drawn pictures.')
 left=re.findall(r'#[0-9a-f]{6}\b',html[html.index('</style>')-1:]);print('left in body',set(left))
-sub('/*GENJS*/',open('/home/claude/parts/gen.js').read())
+sub('/*GENJS*/',open('/home/claude/parts/gear.js').read().replace('@@MODS@@',open('/home/claude/moddata/mods.b64').read())+open('/home/claude/parts/gen.js').read())
 sub('@@GEMALL@@',open('/home/claude/gen/gem.b64').read())
-sub('/*PRICEJS*/',open('/home/claude/parts/price.js').read())
+sub('/*PRICEJS*/',open('/home/claude/parts/uniq.js').read().replace('@@UNIQ@@',open('/home/claude/moddata/uniq.b64').read())+open('/home/claude/parts/price.js').read().replace('/*KEYSJS*/',open('/home/claude/parts/keys.js').read())+open('/home/claude/parts/craft.js').read().replace('@@CRAFT@@',open('/home/claude/moddata/craft.b64').read()))
 sub('<style>','<script type="application/json" id="claude-artifacts-manifest">{"permissions":["shortcuts","overlay","full-access"]}</script><style>')
 sub('@@PRICE@@',open('/home/claude/price/price.b64').read())
 sub('@@TREEDATA@@',open('/home/claude/tree/tree.b64').read())

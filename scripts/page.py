@@ -12,5 +12,5 @@ h=re.sub(r"TASK='trig_\w+'","TASK=''",h)
 open('app/index.html','w').write(h)
 s=open(R+'/parts/price.js').read();i=s.index('const PS=')+9;j=s.index(".join(';');",i)+10
 t=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify('+s[i:j]+'))']).decode());assert 'Path of Exile 2' in t
-R_='^(Claude . )?(Path of Spectres|Eggzy the Exiled)( \\(Artifact\\))?$'.replace('\\\\','\\');assert t.count(R_)==1,t[1500:2200];t=t.replace(R_,'^Eggzy the Exiled$')
+R_='^(Claude . )?(Path of Spectres|Eggzy the Exiled|EggzyTest)( \\(Artifact\\))?$'.replace('\\\\','\\');assert t.count(R_)==1,t[1500:2200];t=t.replace(R_,'^Eggzy the Exiled$')
 open('app/helper.txt','w').write(t);print(len(h),len(t))

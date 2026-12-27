@@ -2,7 +2,8 @@
 A helper for Path of Exile 2, for Windows.
 
 - **Prices**: put the mouse on an item in the game, press your keybind, and see the price.
-- **Helper**: put your build in and compare it with players you choose.
+- **Helper**: put your build in and compare it with players you choose. Gems, passives, ascendancy and items, each in its own tab.
+- **Craft**: choose an item and the stats you want, or copy an item, and follow the steps. With prices, a shopping list and all the ways to do each step.
 - **Lists**: spectres and beasts, with an army builder and a team builder.
 
 ## Install
