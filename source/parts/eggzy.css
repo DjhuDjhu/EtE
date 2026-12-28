@@ -37,6 +37,7 @@
 
 #artl svg,#arts svg,#artb svg,#artc svg{overflow:visible;shape-rendering:geometricPrecision}
 #artc .breath,#artc circle,#artc ellipse{display:none}
-html:not([data-theme]) .ha svg:not(.hw),html[data-theme=classic] .ha svg:not(.hw),html:not([data-theme]) .pskl,html[data-theme=classic] .pskl{filter:grayscale(1)}html:not([data-theme]) #artc svg,html[data-theme=classic] #artc svg{filter:grayscale(1) brightness(1.25)}
+html:not([data-theme]) .ha svg:not(.hw),html[data-theme=classic] .ha svg:not(.hw),html:not([data-theme]) .pskl,html[data-theme=classic] .pskl{filter:grayscale(1)}html #artc svg:not(.hw){filter:url(#inkc)!important;opacity:.95}#artf{filter:url(#inkh);mix-blend-mode:normal!important}
 .egh{cursor:pointer;transition:transform .15s}.egh:active{transform:scale(.9)}.hero .eg.cn>i{visibility:hidden}.cnw{position:absolute;inset:3.6%;perspective:1300px;pointer-events:none;z-index:2}.cnc{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}.cnc>*{position:absolute;inset:0}.cne{-webkit-mask:center/100% 100% no-repeat;mask:center/100% 100% no-repeat}.cnf{backface-visibility:hidden;-webkit-backface-visibility:hidden}.cnf canvas{width:100%;height:100%;display:block}.cnc>.cnx{inset:-30%;width:160%;height:160%}.cnc>[hidden]{display:none}.cns{position:absolute;left:12%;right:12%;bottom:-9%;height:7%;border-radius:50%;background:var(--glow);filter:blur(10px);opacity:0}
 .hero .eg::before{transition:opacity .9s}.hero .eg.cn::before{opacity:.2;animation:none}
+#artb svg image{filter:url(#inkc)}

@@ -19,4 +19,10 @@ const rd=v=>v>=1000?Math.round(v/10)*10:v>=100?Math.round(v/5)*5:Math.round(v),n
 const nq=x=>(topG(x).q?'':'~')+nf(topG(x).v);
 const armyDps=L=>{const T=new Set(L.map(z=>look(z[0])).filter(x=>!x.mn||has(x,'u')).map(x=>x.mn?x.n:'spectre')).size;return L.reduce((q,[n,k])=>{const x=look(n);return n==='Raging Spirits'||!raw(x)?q:q+withG(x,topG(x).g,1+.07*T)*k*(n==='Wolf Pack'?6:1)},0)};
 const dpsHow=x=>topG(x).q===2?"Worked out from this monster's own skills in the game files.":topG(x).q===1?'Worked out from its normal attack. Its special moves are not counted, so it can do more.':'The ~ means rough: this monster has no attack data, so a normal attack speed is used.';
+// a cheap death for some players, but still a monster that can fight
+ALL.forEach(x=>{x.fl=x.fl.replace('m','M')});
 ALL.forEach(x=>{const t=topG(x);x.x=t.v;x.y=t.v/x.c});
+// the grade: only the numbers of the game, never how many people play it
+{const cl=v=>Math.max(0,Math.min(1,v));ALL.forEach(x=>{const [,l,sp,re]=x.q,D=x.d/100,hit=x.t==='Caster'||x.fl.includes('s')?1:.5+.5*(D/(D+.35))/.85,W=[[cl(Math.log(Math.max(x.y*hit,1)/5.5)/Math.log(38/5.5)),46],[cl((l??5)/10),12],[sp==null?null:cl(sp/10),18],[cl((re??3)/8),16],[cl((x.d-60)/140),8]].filter(z=>z[0]!=null);
+ let s=9+93*W.reduce((q,z)=>q+z[0]*z[1],0)/W.reduce((q,z)=>q+z[1],0);if(!topG(x).q)s=50+(s-50)*.85;if(x.fl.includes('w'))s-=12;if(x.k==='b')s-=20;if(x.fl.includes('x'))s-=12;if(!x.loc)s=Math.min(s,25);x.p=Math.max(3,Math.min(98,Math.round(s)))})}
+const sure=x=>['Its damage is a rough guess, so it can be better or worse.','Only its normal attack is counted, so it can be better than this.',''][topG(x).q];

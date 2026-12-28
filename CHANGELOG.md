@@ -1,5 +1,20 @@
 # What is new
 
+## 1.2.0
+**Army builder**
+- "Make the best army for me": tries your Spirit with every spectre and group of helpers, and shows the 3 best with the reasons.
+- Choose what for: all-round, bosses, maps or staying alive. Choose melee, ranged or a mix, and see which is better for you.
+- Hidden gems: only spectres that fewer than 20 ranked players use.
+- A new army score: real damage per second, Muster, shock, broken armour, speed, and the place around the enemy.
+
+**Grades**
+- Spectres and beasts are graded only with the numbers of the game. How many people play them gives no points, so some grades changed.
+
+**Look**
+- All the skull logos have the same colour, in every theme.
+
+The army score is an estimate. Some parts are careful guesses, so test in the game.
+
 ## 1.1.0
 **Craft**
 - Stats, Orbs, Essences and Omens have colours, like the Lists.

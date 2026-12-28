@@ -1,5 +1,9 @@
 // ==== What is new: one window after an update. Newest version first. k = the number saved when the player has seen it ====
-const NEWS=[{k:'1.1',t:'Eggzy 1.1',p:'Small and useful changes.',go:['#craft','Try Craft'],L:[
+const NEWS=[{k:'1.2',t:'Eggzy 1.2',p:'Find the next best army, even one that nobody plays.',go:['#army','Try the Army builder'],L:[
+['Army builder','New',['One button makes the best army for your Spirit. Choose bosses, maps or staying alive.','Melee, ranged or a mix? See which one is better for you.','Hidden gems: good spectres that almost nobody plays.']],
+['Grades','Better',['Spectres and beasts are graded only with the numbers of the game. How many people play them gives no points now.','So some grades are different from before.']],
+['Look','Better',['All the skull logos have the same colour, in every theme.']]]},
+{k:'1.1',t:'Eggzy 1.1',p:'Small and useful changes.',go:['#craft','Try Craft'],L:[
 ['Craft','Better',['Stats, Orbs, Essences and Omens have colours now, like the Lists.','New button to reset all your stats. You can bring them back.']],
 ['Lists','New',['Army builder and Team builder: one button takes Spirit, other skills and efficiency from your build in the Helper.']],
 ['Home','Better',['A simpler home page.']]]},

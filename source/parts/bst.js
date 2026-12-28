@@ -13,7 +13,7 @@ const bwhy=x=>{const y=[],n=[],f=k=>x.fl.includes(k);
  if(x.x>=1800)y.push('Very high damage');else if(x.x<700)n.push('Low damage');if(x.l>=2)y.push('A lot of life');else if(x.l<=1)n.push('Dies easily');
  if(x.sp>=3)y.push('Moves fast');else if(x.sp===0||x.sp===1)n.push('Slow, so it can fall behind you');if(f('r'))y.push('Fights from range');if(f('a'))y.push('Hits an area or fires projectiles');if(f('j'))y.push('Leaps or charges at enemies');if(f('f'))y.push('Flies');
  if(x.at&&x.at<=1.1)y.push(`Attacks fast, every ${x.at} s`);if(x.at>=2)n.push(`Attacks slowly, every ${x.at} s`);if(x.h==='y')y.push('Can have the Haste Aura modifier');if(x.h==='n')n.push('Cannot have Haste Aura, because it already moves fast');
- if(x.c<=28)y.push('Cheap in Spirit');if(x.c>=50)n.push('Takes more than half of your Spirit without efficiency');if(x.u>=20)y.push('Proven by ranked players');else if(!x.u)n.push('Untested: no ranked player uses it');if(!x.loc)n.push('No known place');if(x.un)n.push('Only a Spirit Walker can tame it');
+ if(x.c<=28)y.push('Cheap in Spirit');if(x.c>=50)n.push('Takes more than half of your Spirit without efficiency');if(!x.loc)n.push('No known place');if(x.un)n.push('Only a Spirit Walker can tame it');
  return `<ul class="pr">${y.map(t=>`<li class="y">${t}</li>`).join('')}${n.map(t=>`<li class="x">${t}</li>`).join('')}</ul>`};
 let bhave=[],bshown=40;const bopen=new Set();try{bhave=JSON.parse(localStorage.getItem('beasts-have'))||[]}catch(e){}
 const BIN=(x,q)=>!q||(x.n+' '+x.loc+' '+x.dm+' '+x.t+' '+x.b).toLowerCase().includes(q);
