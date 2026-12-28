@@ -1,5 +1,9 @@
 // ==== What is new: one window after an update. Newest version first. k = the number saved when the player has seen it ====
-const NEWS=[{k:'1.0',t:'Eggzy 1.0 is here!',p:'The first big version. Here is what changed.',go:['#craft','Try Craft'],L:[
+const NEWS=[{k:'1.1',t:'Eggzy 1.1',p:'Small and useful changes.',go:['#craft','Try Craft'],L:[
+['Craft','Better',['Stats, Orbs, Essences and Omens have colours now, like the Lists.','New button to reset all your stats. You can bring them back.']],
+['Lists','New',['Army builder and Team builder: one button takes Spirit, other skills and efficiency from your build in the Helper.']],
+['Home','Better',['A simpler home page.']]]},
+{k:'1.0',t:'Eggzy 1.0 is here!',p:'The first big version. Here is what changed.',go:['#craft','Try Craft'],L:[
 ['Craft','New',['Choose an item and your stats, then follow the steps.','Or copy an item from the market, the game or your build.','See the price, a shopping list and all the ways to do each step.','New to crafting? Open the Learn page.']],
 ['Helper','Better',['Gems, passives, ascendancy, items and players have their own tabs.','Your gear shows which stats are good, and what good players wear.','Skip a tip, and bring it back when you want.']],
 ['Prices','Better',['Boss keys show the big prices they can drop.','For a unique item, choose the lines that matter.']],

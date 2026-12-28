@@ -38,3 +38,5 @@ body.dg #drop::after{content:"Drop here to add";position:absolute;inset:-10px;bo
 .nw{display:flex;align-items:center;flex:1 1 230px;gap:6px}.nw input{flex:1;min-width:0;font:700 30px/1.1 var(--t);color:var(--bone);background:none;border:0;border-bottom:2px dashed #5d8177;border-radius:0;padding:0 2px;min-height:46px}.nw input:hover,.nw input:focus{border-bottom-color:var(--glow)}.nw input::placeholder{color:#9db0a0;opacity:1}.nw button{width:46px;padding:0;display:grid;place-items:center;border-color:#5d8177;color:var(--glow)}
 .rn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:4px}.rn input{width:100%;border-color:var(--glow);font-weight:700;font-size:18px}
 .mh{margin-bottom:10px}
+
+.frb{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0 14px}.frb button{flex:none}.frb p{flex:1 1 320px;margin:0;font-size:14px;line-height:1.45;color:var(--dim)}.frb p b{color:var(--ink)}.frb p em{font-style:normal;color:var(--warn)}

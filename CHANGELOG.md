@@ -1,5 +1,16 @@
 # What is new
 
+## 1.1.0
+**Craft**
+- Stats, Orbs, Essences and Omens have colours, like the Lists.
+- A button to reset all your stats, and one to bring them back.
+
+**Lists**
+- Army builder and Team builder: one button takes Spirit, other skills and efficiency from your build in the Helper.
+
+**Home**
+- A simpler home page.
+
 ## 1.0.1
 - A "What is new" window after an update. You can open it again in Settings.
 

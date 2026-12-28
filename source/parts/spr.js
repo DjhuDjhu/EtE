@@ -1,0 +1,21 @@
+// ==== Lists: take Spirit, other skills and efficiency from the build in the Helper ====
+const SPB=(()=>{const [FL,MU]=JSON.parse('@@SPIRIT@@'),RX=/^(?:(Meta|Non-Minion) Skills have )?([+-]?[\d.]+)% (increased|reduced|more|less) (?:Spirit )?Reservation Efficiency(?: of (?:([\w-]+) )?Skills)?$/i,comp=/^Companion: /,spec=/^(Summon Spectre$|Spectre: )/;
+const srcs=async b=>{const TT=await drawTree.load(),L=[],A=TT.D.a[b.cls],own=new Set(b.nd||[]);own.forEach(k=>{const i=TT.at.get(k);if(i!=null)TT.st(i).forEach(s=>L.push([s,TT.nm(i)]))});if(A)A.n.forEach(z=>{if(own.has(z[0]))z[5].forEach(s=>L.push([TT.D.s[s],TT.D.m[z[4]]]))});
+ Object.entries(b.it||{}).forEach(([s,i])=>(i[7]||[]).forEach(l=>L.push([l[1],s.replace(/ \d$/,'').toLowerCase()])));(b.jw||[]).forEach(l=>L.push([l,'jewel']));return L};
+// what counts for one kind of skill: [% added together, the "more" lines multiplied]
+const eff=(L,K)=>{let a=0,m=1;const from=[];L.forEach(([s,n])=>{const z=s.match(RX);if(!z)return;const w=(z[1]||z[4]||'').toLowerCase(),neg=/^non-/.test(w);if(w&&!(neg?!K.includes(w.slice(4)):K.includes(w)))return;const v=+z[2]*(/reduced|less/i.test(z[3])?-1:1);if(/more|less/i.test(z[3])){if(K.includes('companion')&&w==='companion')return;m*=1+v/100}else a+=v;from.push([n,v,/more|less/i.test(z[3])])});return{f:Math.max(.5,(1+a/100)*m),from}};
+const kinds=n=>[...(/^Herald of/.test(n)?['herald']:[]),...(/^Cast on |Invocation$/.test(n)?['meta']:[])],up=v=>Math.ceil(v-1e-9);
+const calc=async(b,team)=>{const L=await srcs(b),mE=eff(L,['minion']),cE=eff(L,['minion','companion']),O=new Map(),put=(n,v)=>{if(v>0)O.set(n,(O.get(n)||0)+v)},seen=new Set();let free=2;
+ (b.sk||[]).forEach(([n,h])=>{const G=[n,...h],id=G.join('|');if(seen.has(id))return;seen.add(id);const mul=G.reduce((q,g)=>q*(1+(MU[g]?.[0]||0)/100),1);
+  if(comp.test(n)){if(!team){const x=bl(n.slice(11));if(x)put(x.n,up((b.sp||0)*x.c/100*mul/cE.f))}}
+  else if(spec.test(n)||MIN.some(z=>z.n===n)){if(team){const x=spec.test(n)?hname(b,n,0)||{c:50}:MIN.find(z=>z.n===n),k=Math.max(1,b.cnt?.[n]||1);put(spec.test(n)?'Spectres':n,n==='Skeletal Warrior'?Math.max(0,k-free)*up(x.c/mE.f):k*up(x.c*mul/mE.f))}}
+  else if(FL[n])put(n,up(Math.max(...FL[n])*mul/eff(L,kinds(n)).f));
+  h.forEach(g=>{if(FL[g]&&!MIN.some(z=>z.n===g)&&!spec.test(g)&&!comp.test(g))put(g,up(Math.max(...FL[g])/eff(L,kinds(g)).f))})});
+ const E=team?cE:mE,I=Object.values(b.inv||{}).map(i=>i[1]);return{s:b.sp,o:[...O.values()].reduce((q,v)=>q+v,0),O:[...O],e:Math.round((E.f-1)*100),from:E.from,m:!team?null:I.includes("Sylvan's Effigy")?'9':I.includes("Yriel's Fostering")?'3':L.some(([s])=>/^\d+% more Reservation Efficiency of Companion Skills$/.test(s))?'2':'1',old:!b.jw&&!!b.sock?.length}};
+const wire=(btn,out,ids,team,draw)=>$(btn).addEventListener('click',async()=>{const o=$(out),b=hex?null:hb;o.hidden=false;if(!b){o.innerHTML='Put your build in the Helper first, then press this button again. <a href="#helper">Open the Helper</a>';return}
+ if(!(b.sp>0)){o.textContent='I found no Spirit in your build. Copy its code again and put it in the Helper.';return}
+ let r;try{r=await calc(b,team)}catch(e){console.warn('spirit',e);o.textContent='I could not read the Spirit of this build.';return}
+ $(ids[0]).value=r.s;$(ids[1]).value=r.o;$(ids[2]).value=Math.max(-50,Math.min(400,r.e));if(r.m)$('tm').value=r.m;draw();
+ o.innerHTML=`<b>Taken from your ${esc(b.cls)}, level ${b.level}.</b> <span>Other skills: ${r.O.length?r.O.map(([n,v])=>`${esc(n)} ${v}`).join(', '):'none'}.</span> <span>Efficiency: ${r.from.length?r.from.map(([n,v,x])=>`${esc(n)} ${v>0?'+':''}${v}%${x?(v>0?' more':' less'):''}`).join(', '):'nothing found on your passives and gear'}.</span>${team&&r.O.some(z=>z[0]==='Spectres'||MIN.some(q=>q.n===z[0]))?' <em>The code does not always say how many minions you have. If you have more, make "Used by other skills" higher.</em>':''}${r.old?' <em>Your jewels are not counted. Copy your build again in the Helper to add them.</em>':''}`});
+wire('abf','abo',['as','ao','ae'],false,()=>{const over=price(army)>room();drawArmy();if(over){const t=cut;cut='';say(t)}});wire('tbf','tbo',['ts','to','te'],true,()=>$('ts').dispatchEvent(new Event('input',{bubbles:true})));
+return{calc}})();
