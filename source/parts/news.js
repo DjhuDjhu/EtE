@@ -1,5 +1,10 @@
 // ==== What is new: one window after an update. Newest version first. k = the number saved when the player has seen it ====
-const NEWS=[{k:'1.2',t:'Eggzy 1.2',p:'Find the next best army, even one that nobody plays.',go:['#army','Try the Army builder'],L:[
+const NEWS=[{k:'1.3',t:'Eggzy 1.3',p:'You can craft everything now, almost.',go:['#craft','Try Craft'],L:[
+['Craft: all the stats','New',['900 stats, it was 224. Minion and caster stats of the Genesis Tree too.','Stats from bones, Bloodvials, Alloys, Liquid Emotions and special runes.','See where each stat comes from.']],
+['Craft: new items','New',['Jewels, Time-Lost jewels, flasks, charms and traps.']],
+['Learn','Better',['6 new lessons, from Alloys to Fluxes.']],
+['Window','Better',['The full screen stays when you go home or come back from the small window.']]]},
+{k:'1.2',t:'Eggzy 1.2',p:'Find the next best army, even one that nobody plays.',go:['#army','Try the Army builder'],L:[
 ['Army builder','New',['One button makes the best army for your Spirit. Choose bosses, maps or staying alive.','Melee, ranged or a mix? See which one is better for you.','Hidden gems: good spectres that almost nobody plays.']],
 ['Grades','Better',['Spectres and beasts are graded only with the numbers of the game. How many people play them gives no points now.','So some grades are different from before.']],
 ['Look','Better',['All the skull logos have the same colour, in every theme.']]]},

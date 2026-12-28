@@ -14,6 +14,10 @@ app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(
 const stateFile = () => path.join(app.getPath('userData'), 'window.json');
 const send = (n, ...a) => { if (win && !win.isDestroyed()) win.webContents.send(n, ...a); };
 
+// the normal window before it became the small price window: size, place, and if it filled the screen
+let big = null;
+const now = () => ({ ...win.getNormalBounds(), max: win.isMaximized() });
+
 function open() {
   let b = {}; try { b = JSON.parse(fs.readFileSync(stateFile(), 'utf8')); } catch {}
   const seen = Number.isFinite(b.x) && screen.getAllDisplays().some((d) => b.x < d.workArea.x + d.workArea.width - 80 && b.x + b.width > d.workArea.x + 80 && b.y >= d.workArea.y - 10 && b.y < d.workArea.y + d.workArea.height - 60);
@@ -23,10 +27,10 @@ function open() {
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, backgroundThrottling: false, devTools: DEV },
   });
   win.removeMenu();
-  win.once('ready-to-show', () => win.show());
+  win.once('ready-to-show', () => { if (b.max) win.maximize(); win.show(); });
   win.on('page-title-updated', (e) => e.preventDefault());
   // the small price window is not remembered as the normal size
-  win.on('close', () => { const r = win.getNormalBounds(); if (r.width > 420) try { fs.writeFileSync(stateFile(), JSON.stringify(r)); } catch {} });
+  win.on('close', () => { const r = big || now(); if (r.max || r.width > 420) try { fs.writeFileSync(stateFile(), JSON.stringify(r)); } catch {} });
   win.on('closed', () => { win = null; });
   const out = (u) => { if (/^https:\/\//i.test(u)) shell.openExternal(u); };
   win.webContents.setWindowOpenHandler(({ url }) => { out(url); return { action: 'deny' }; });
@@ -72,9 +76,10 @@ on('prices', prices);
 on('keys-off', () => globalShortcut.unregisterAll());
 on('keys-on', (k) => { if (!/^(Control|Alt)\+Shift\+([A-Z0-9]|F\d\d?)$/.test(k)) return false; return globalShortcut.register(k, () => send('press')); });
 on('win-show', () => { if (win.isMinimized()) win.restore(); win.show(); win.focus(); });
-on('win-get', () => win.getNormalBounds());
-on('win-set', (b) => { const o = {}; for (const k of ['x', 'y', 'width', 'height']) if (Number.isFinite(b?.[k])) o[k] = Math.round(b[k]); if (win.isMaximized()) win.unmaximize(); win.setBounds(o); });
+on('win-get', now);
+on('win-set', (b) => { const o = {}; for (const k of ['x', 'y', 'width', 'height']) if (Number.isFinite(b?.[k])) o[k] = Math.round(b[k]); if (win.isMaximized()) win.unmaximize(); win.setBounds(o); if (b?.max === true) win.maximize(); big = null; });
 on('win-place', (p) => {
+  if (!big) big = now();
   if (win.isMaximized()) win.unmaximize();
   const a = screen.getDisplayMatching(win.getBounds()).workArea, m = num(p?.margin, 0, 200), w = num(p?.width, 320, a.width), h = num(p?.height, 400, a.height - 2 * m);
   win.setBounds({ x: /left/.test(p?.anchor) ? a.x + m : a.x + a.width - w - m, y: a.y + m, width: w, height: h });

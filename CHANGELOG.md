@@ -1,5 +1,19 @@
 # What is new
 
+## 1.3.0
+**Craft**
+- All the stats: 900 instead of 224. This includes the minion and caster stats of the Genesis Tree, the stats of bones, Bloodvials, Alloys, Liquid Emotions and special runes.
+- New items: jewels, Time-Lost jewels, flasks, charms and traps.
+- New ways: grow it in the Genesis Tree, finish with an Alloy or a Liquid Emotion, only Orbs.
+- "Where it comes from" shows only the stats of one source.
+- A step for a wrong resistance, with a Flux.
+- 6 new lessons in Learn.
+
+**Window**
+- The full screen stays when you go home or come back from the small window.
+
+Not in the crafter yet: tablets, waystones, relics and strongboxes. The game does not give the chances of the Genesis Tree, so there is no average price for it.
+
 ## 1.2.0
 **Army builder**
 - "Make the best army for me": tries your Spirit with every spectre and group of helpers, and shows the 3 best with the reasons.

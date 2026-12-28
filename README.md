@@ -6,10 +6,10 @@ A helper for Path of Exile 2, for Windows.
 - **Craft**: choose an item and the stats you want, or copy an item, and follow the steps. With prices, a shopping list and all the ways to do each step.
 - **Lists**: spectres and beasts, with an army builder and a team builder.
 
-## What is new in 1.2
-- **Army builder**: one button makes the best army for your Spirit, for bosses, maps or staying alive.
-- **Hidden gems**: find good spectres that almost nobody plays.
-- **Grades**: only the numbers of the game count, not how many people play a monster.
+## What is new in 1.3
+- **Craft**: 900 stats instead of 224, with the minion stats of the Genesis Tree, bones, Bloodvials and Alloys.
+- **New items to craft**: jewels, flasks, charms and traps.
+- **Window**: the full screen stays when you go home.
 
 All the changes: [CHANGELOG.md](CHANGELOG.md)
 

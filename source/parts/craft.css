@@ -60,3 +60,5 @@ b.cfs{display:block;width:fit-content;max-width:100%;padding:4px 10px;margin:6px
 #cf .zh0{color:#7cc4ff}#cf .zh1{color:#e8c27a}
 .oz{color:var(--k)}#cf .cfv i.oz{background:var(--k)}.o0{--k:var(--ink)}.o1{--k:#ffa35c}.o2{--k:#d3a2ff}.o3{--k:#7fb2ff}.o4{--k:#ffe07a}.o5{--k:#f2dfae}.o6{--k:#e0a06a}.o7{--k:#c3d2de}.o8{--k:#fff3c4}.o9{--k:#8fe6d4}.oa{--k:#ff6f6f}.ob{--k:#a5e05c}.oc{--k:#ff8f7a}#cf .cz.o3,#cf .cz.o4{font-weight:700}
 .cfrs{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:10px;color:var(--dim);font-size:15px}.cfrs button{min-height:38px;font-size:15px}
+
+.cfr.sp small{color:var(--title)}.cfr.sp1{margin-top:14px;border-top:2px solid var(--line)}.cffr{flex-basis:100%;align-items:center}.cffr>span{color:var(--dim);font-size:15px;margin-right:4px}

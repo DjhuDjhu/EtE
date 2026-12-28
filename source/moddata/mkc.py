@@ -3,11 +3,20 @@ from lupa import LuaRuntime
 L=LuaRuntime(unpack_returned_tuples=True);T=lambda t:dict(t.items())
 mods=T(L.execute(open('ModItem.lua').read()));ess=T(L.execute(open('Essence.lua').read()))
 D=json.load(open('mods.json'));exec(open('mk.py').read().split("used={t")[0].split("mods=T(")[0].split('import re')[0])
+PD='pob/src/Data/';LD=lambda f:T(L.execute(open(PD+f+'.lua').read()))
+VE={i:m for i,m in LD('ModVeiled').items() if m['type'] and m['affix']};BM=LD('ModBloodmarked');MJ=T(L.execute(open('ModJewel.lua').read()));MF=LD('ModFlask');MC=LD('ModCharm');EM=LD('LiquidEmotions')
+wkv=lambda m:list(zip(T(m['weightKey']).values(),T(m['weightVal']).values()))
+def cls(v):
+    if v['type']=='Jewel': return v['name']
+    if v['type']=='Flask': return 'Life Flask' if 'life_flask' in T(v['tags']) else 'Mana Flask'
+    return v['type']
 B={}
 for f in sorted(glob.glob('b2/*.lua')):
     t=L.table();L.execute(open(f).read())(t)
-    for k,v in t.items(): B[v['name']]=(v['type'],tuple(T(v['tags'])))
-WK={k for m in mods.values() for k in T(m['weightKey']).values()}
+    for k,v in t.items():
+        if v['name']=='Timeless Jewel' or v['type']=='Jewel' and 'ewel' in v['name'] and 'Time-Lost' not in v['name'] or 'ltimate' in v['name']: continue
+        B[v['name']]=(cls(v),tuple(T(v['tags'])))
+WK={k for M_ in(mods,VE,BM,MJ,MF,MC) for m in M_.values() for k in T(m['weightKey']).values()}
 TS=sorted({tuple(t for t in sorted(c) if t in WK and t!='default')+('default',) for a,c in B.values()})
 print('sets',len(TS),max(int(k.split(',')[1]) for k in D['b'])+1,sum(len(x) for x in D['b'].values()),len(B))
 def elig(w,ts):
@@ -36,12 +45,85 @@ for i,m in mods.items():
     if not E and i not in ei: continue
     P=[tpl(m[k]) for k in range(1,9) if m[k]]
     F.setdefault((m['type'],m['group'],'\n'.join(p[0] for p in P)),[]).append((m['level'],[z for p in P for z in p[1]],E,i))
-print('essence mods not in ModItem',miss)
+print('essence mods not in ModItem',len(miss))
+# ---- the other sources. Every line keeps where it comes from:
+# d bone (da dk du = Amanamu Kurgal Ulaman), w otherworldly, m c Genesis Tree minion or caster, bNAME Bloodvial, iNAME influence rune
+cn=lambda k:None
+CS={}
+for c,a in B.values(): CS.setdefault(tuple(t for t in sorted(a) if t in WK and t!='default')+('default',),c)
+JEWELS={'Ruby','Emerald','Sapphire','Diamond'};isjw=lambda c:c.replace('Time-Lost ','') in JEWELS;isfl=lambda c:c in('Life Flask','Mana Flask','Charm')
+F0=F
+def add(M_,src,okc,extra=(),pre=''):
+    n=0
+    for i,m in M_.items():
+        w=wkv(m);E=tuple(k for k,t in enumerate(TS) if okc(CS[t]) and elig(w,t+tuple(extra)) and not(extra and elig(w,t)))
+        if not E: continue
+        P=[tpl(m[k]) for k in range(1,9) if m[k]]
+        if not P: continue
+        if P[0][0].startswith('Legacy of'): P=[('1 of the 14 Legacies of Mageblood'.replace('1 of the 14','One of 14').replace('14','fourteen'),[])]
+        q=src(i,m) if callable(src) else src
+        F.setdefault((m['type'],m['group'],'\n'.join(p[0] for p in P))+((q,) if q else ()),[]).append((m['level'],[z for p in P for z in p[1]],E,pre+i));n+=1
+    return n
+gear=lambda c:not isjw(c) and not isfl(c)
+lord=lambda i,m:'d'+{'Ama':'a','Kur':'k','Ula':'u'}.get(re.sub('^of ','',m['affix'])[:3],'')
+DE={i:m for i,m in VE.items() if i.startswith('AbyssMod')};OW={i:m for i,m in VE.items() if any(a=='breach_desecration' and b>0 for a,b in wkv(m))}
+print('hidden',len(DE),'otherworldly',len(OW),'other',[i for i in VE if i not in DE and i not in OW][:14])
+print('bone lines',add(DE,lord,lambda c:not isfl(c)))
+print('otherworldly',add(OW,'w',lambda c:c in('Ring','Belt','Amulet'),('breach_desecration',)))
+for t_,q in(('genesis_tree_minion','m'),('genesis_tree_caster','c')):
+    n=0
+    for i,m in mods.items():
+        w=wkv(m)
+        if not any(a==t_ and b>0 for a,b in w): continue
+        ns=[(a,b) for a,b in w if not a.startswith('genesis_tree')];E=tuple(k for k,t in enumerate(TS) if CS[t] in('Ring','Belt') and elig([(a,b) for a,b in w if a==t_ or not a.startswith('genesis_tree')],t) and not elig(ns,t))
+        if not E: continue
+        P=[tpl(m[k]) for k in range(1,9) if m[k]];F.setdefault((m['type'],m['group'],'\n'.join(p[0] for p in P),q),[]).append((m['level'],[z for p in P for z in p[1]],E,'g'+i));n+=1
+    print(t_,n)
+VI={'conquerors_vampire_mod':'Sevira','conquerors_ezomyte_mod':'Eldra','conquerors_maraketh_mod':'Rithva','conquerors_karui_mod':'Komaki'}
+print('blood',len(BM),add(BM,lambda i,m:'b'+next(VI[x] for x in T(m['modTags']).values() if x in VI),gear))
+wp=lambda c:gear(c) and not re.search('Sceptre|Armour|Helmet|Gloves|Boots|Shield|Buckler|Targe|Focus|Ring|Amulet|Belt|Quiver',c)
+for t_,q,o_ in(('soul',"Medved's Tending",lambda c:c=='Body Armour'),('destruction',"Thrud's Might",wp),('berserking',"Vorana's Carnage",lambda c:c=='Helmet'),('decay',"Katla's Gloom",lambda c:c=='Gloves'),('marksman',"Kolr's Hunt",lambda c:c=='Gloves'),('chronomancy',"Uhtred's Sidereus",lambda c:c=='Boots')): print(t_,add(mods,'i'+q,o_,(t_,)))
+print('jewels',add(MJ,'',isjw),'flasks',add(MF,'',lambda c:c in('Life Flask','Mana Flask')),'charms',add(MC,'',lambda c:c=='Charm'))
+# the 13 Alloys and the Liquid Emotions work like a Perfect Essence
+SH=['Tower Shield','Crest Shield','Buckler','Targe'];MW=['Bow','Claw','Crossbow','Dagger','Flail','One Hand Axe','One Hand Mace','One Hand Sword','Quarterstaff','Spear','Talisman','Trap','Two Hand Axe','Two Hand Mace','Two Hand Sword'];AW=MW+['Wand','Staff','Sceptre'];AG=['Body Armour','Helmet','Gloves','Boots','Focus']+SH;JB=['Ring','Amulet','Belt']
+PUP=('Suffix','MinionGainPuppetMasterOnCommand','#% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill')
+AL={'Runic Alloy':{'Ring':'MaximumRunicWard1','Amulet':'MaximumRunicWardPercent1','Belt':'RunicWardRechargeRate1'},
+'Adaptive Alloy':{'Staff':'DamageAsExtraFireTwoHandWhileMissingRunicWard1','Wand':'DamageAsExtraFireWhileMissingRunicWard1','Gloves':'AttackSpeedIfMissingWardRecently1','Sceptre':'*'},
+'Protective Alloy':{'Belt':'RecoverRunicWardOnCharmUse1',**{c:'MaximumRunicWardWeapon1' for c in AW},**{c:'RunicWardOnBlock1' for c in SH}},
+'Expansive Alloy':{'Gloves':'RemnantPickupRange1','Body Armour':'PresenceAreaOfEffect1','Helmet':'ManaCostEfficiency1','Boots':'TemporaryMinionSkillLimit1'},
+'Swift Alloy':{'Gloves':'CastSpeedGloves1','Ring':'AttackSpeedRing1',**{c:'TotemPlacementSpeed1' for c in SH+['Focus']}},
+'Cyclonic Alloy':{'Body Armour':'ReducedSlowPotency1','Boots':'SkillEffectDuration1','Gloves':'DamagingAilmentDuration1','Helmet':'ArchonDuration1'},
+'Prismatic Alloy':{'Gloves':'ElementalPenetration1','Sceptre':'MinionDamagingAilmentMagnitude1',**{c:'AilmentMagnitude1' for c in MW},**{c:'ExposureEffect1' for c in('Focus','Staff','Wand')}},
+'Mystic Alloy':{'Helmet':'SpellAreaOfEffect1','Gloves':'AttackAreaOfEffect1','Boots':'SpiritOnBoots1','Quiver':'ChanceToChain1','Wand':'MaximumElementalInfusions1','Staff':'MaximumElementalInfusions1'},
+'Sovereign Alloy':{**{c:'EffectOfSocketedAugments1' for c in AW},**{c:'LocalWardIncreasePercent1' for c in AG},**{c:'EffectOfResistanceMods1' for c in JB}},
+'Celestial Alloy':{'Staff':'SpellLevelManaHybrid1','Wand':'SpellLevelManaHybrid1',**{c:'AccuracyCritChanceHybrid1' for c in MW}},
+'Transcendent Alloy':{'Staff':'CastSpeedDamageAsExtraColdHybrid1','Wand':'CastSpeedDamageAsExtraColdHybridOneHand1','Focus':'CastSpeedDamageAsExtraColdHybridOneHand1',**{c:'AttributeIncreasedLocalPhysicalDamageHybrid1' for c in MW}},
+"The Runebinder's Alloy":{'Staff':'NaturesArchon1','Wand':'ElementalSkillLimit1','Sceptre':'PuppeteerStacks1','Crossbow':'BallistaLimit1','Bow':'MarkEffect'},
+"The Runefather's Alloy":{'One Hand Mace':'RetainGlory1','Two Hand Mace':'RetainGlory1','Quarterstaff':'BellLimit1','Spear':'MeleeStrikeRange1','Talisman':'LightningDamageIgnites1'}}
+usedA=set()
+for n_,X in AL.items():
+    for c,k in X.items():
+        if k=='*': F.setdefault(PUP,[(1,[30,50],(),'AlloyPuppet')]);continue
+        m=mods['Alloy'+k];P=[tpl(m[q]) for q in range(1,9) if m[q]];usedA.add('Alloy'+k);K_=(m['type'],m['group'],'\n'.join(p[0] for p in P))
+        if not any(z[3]=='Alloy'+k for z in F.get(K_,[])) and not any(z[3]=='Alloy'+k for V_ in F.values() for z in V_): F.setdefault(K_,[]).append((m['level'],[z for p in P for z in p[1]],(),'Alloy'+k))
+print('alloy lines that no alloy gives any more',sorted(i for i in mods if i.startswith('Alloy') and i not in usedA))
+for e in EM.values():
+    for c,z in T(e['mods']).items():
+        for s_,k in T(z).items():
+            m=MJ[k]
+            if not any(q[3]==k for V_ in F.values() for q in V_):
+                P=[tpl(m[q]) for q in range(1,9) if m[q]];F.setdefault((m['type'],m['group'],'\n'.join(p[0] for p in P)),[]).append((m['level'],[q for p in P for q in p[1]],(),k))
+XS={}
+for n_,k,R in(('Lesser Essence of the Infinite','A1',[9,12]),('Essence of the Infinite','A2',[17,20]),('Greater Essence of the Infinite','A3',[25,27])):
+    F.setdefault(('Suffix','EssenceRandomAttribute','+# to Strength, Dexterity or Intelligence, one of them by luck'),[]).append((1,R,(),k));XS[n_]=k
+F.setdefault(('Suffix','EssenceRandomAttributePercent','#% increased Strength, Dexterity or Intelligence, one of them by luck'),[]).append((1,[7,10],(),'A5'));XS['Perfect Essence of the Infinite']='A5'
+F.setdefault(('Prefix','EssenceGrantedPassive','Allocates a random Notable Passive Skill'),[]).append((1,[],(),'DEL'))
 f=[];loc={}
-for (ty,gr,t),V in F.items():
+for kk,V in F.items():
+    ty,gr,t=kk[:3];sr=kk[3] if len(kk)>3 else ''
     V.sort(key=lambda v:(v[0],v[1]))
     for j,v in enumerate(V): loc[v[3]]=(len(f),j)
-    f.append([1 if ty=='Suffix' else 0,gr,t,[[lv,mk(E),R] for lv,R,E,i in V]])
+    f.append([1 if ty=='Suffix' else 0,gr,t,[[lv,mk(E),R] for lv,R,E,i in V]]+([sr] if sr else []))
 CN={'Warstaff':'Quarterstaff','TowerShield':'Tower Shield','CrestShield':'Crest Shield'}
 exc=open('ModItemExclusive.lua').read();DS={}
 for i,a in re.findall(r'\["(EssenceDisplayDefences\w+)"\] = \{ affix = "", "\((\d+)-',exc): DS[i]=int(a)
@@ -53,6 +135,20 @@ for e in ess.values():
         if m in loc: r[c]=loc[m]
         elif m in DS and c!='Amulet': r[c]=DS[m]
     if r: o[e['name']]=r
+ES_=T(L.execute(open('Essence.lua').read()))
+FX={'Warstaff':'Quarterstaff','CrestShield':'Crest Shield','TowerShield':'Tower Shield'}
+for v in ES_.values():
+    if v['name'] in XS: o[v['name']]={FX.get(c,c):loc[XS[v['name']]] for c in T(v['mods'])}
+o.setdefault('Essence of Delirium',{})['Body Armour']=loc['DEL']
+for n_ in list(o):
+    if 'TrapTool' in o[n_]: o[n_]['Trap']=o[n_].pop('TrapTool')
+for n_,X in AL.items(): o[n_]={c:loc['AlloyPuppet' if k=='*' else 'Alloy'+k] for c,k in X.items()}
+for e in EM.values():
+    r={}
+    for c,z in T(e['mods']).items():
+        q=[loc[k] for k in T(z).values()]
+        if q: r[('Time-Lost ' if e['radiusJewel'] else '')+c]=q[0] if len(q)==1 else q
+    if r: o[e['name']]=r
 AR=[('str_dex_int_armour','Armour, evasion, energy shield'),('str_int_armour','Armour, energy shield'),('str_dex_armour','Armour, evasion'),('dex_int_armour','Evasion, energy shield'),('str_armour','Armour'),('dex_armour','Evasion'),('int_armour','Energy shield')]
 EL={'fire':'Fire','cold':'Cold','lightning':'Lightning','chaos':'Chaos','physical':'Physical'}
 rq={};BB={}
@@ -61,7 +157,7 @@ for fn in glob.glob('b2/*.lua'):
     for k,v in t.items(): BB[v['name']]=v;rq[v['name']]=(T(v['req']).get('level') or 1) if v['req'] else 1
 V=collections.OrderedDict()
 for n,(c,t) in B.items():
-    if c=="Prospero's Coin" or re.match('Golden |Rune|Grasping|Trarthan',n): continue
+    if c=="Prospero's Coin" or re.match('Golden |Rune|Grasping|Trarthan',n) or c in('Fishing Rod','Transcendent Limb'): continue
     k=tuple(x for x in sorted(t) if x in WK and x!='default')+('default',);V.setdefault((c,k),[]).append(n)
 v=[]
 for (c,k),N in V.items():
@@ -72,6 +168,7 @@ for (c,k),N in V.items():
     elif c=='Sceptre': lab='Rattling Sceptre' if 'physical_implicit_skill' in k else 'Other sceptres'
     R=[]
     for n in N:
+        if isjw(c): R.append((0,0,[n,1,'','']));continue
         b=BB[n];im=(b['implicit'] or '').replace('\n',' / ');tg=T(b['tags'])
         if 'not_for_sale' in tg or 'demigods' in tg or re.search('Modifiers? allowed',im): continue
         A=T(b['armour']) if b['armour'] else {};w=T(b['weapon']) if b['weapon'] else {}
